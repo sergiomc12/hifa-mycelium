@@ -1,0 +1,7 @@
+pedido,cliente,producto,cantidad_kg,entrega_prometida,proveedor,estado_en_excel,ultima_actualizacion
+P-1040,Panadería El Trigal,harina panadera,150,2026-11-24,Harinera La Ceiba,Listo para despacho,2026-11-23
+P-1041,Hotel Casa Verde,café de origen tostado,30,2026-11-24,Cooperativa Sierra Alta,Confirmado,2026-11-18
+P-1042,Restaurante Brasa,harina panadera,200,2026-11-25,Harinera La Ceiba,Confirmado,2026-11-18
+P-1043,Mercado Central puesto 14,café molido,40,2026-11-26,Cooperativa Sierra Alta,Confirmado,2026-11-18
+P-1044,Café Plaza,harina panadera,100,2026-11-27,Harinera La Ceiba,Confirmado,2026-11-18
+P-1045,Restaurante Brasa,café de origen tostado,20,2026-11-27,Cooperativa Sierra Alta,Confirmado,2026-11-18

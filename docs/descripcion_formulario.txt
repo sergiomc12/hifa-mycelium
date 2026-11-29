@@ -1,0 +1,33 @@
+NOTAS PARA EL EQUIPO (borrar antes de pegar en el formulario)
+- Nombre sugerido para el campo "Nombre del proyecto": Hifa
+- Lo que está entre [COMPLETAR] depende de lo que terminen de verdad. No dejen afirmaciones que no sean ciertas.
+- Límite del campo: 5000 caracteres. Este texto (desde la línea siguiente) ocupa bastante menos.
+==== PEGAR DESDE AQUÍ ====
+
+Hifa es el onboarding de Mycelium para el área de operaciones. Parte de una idea simple: lo más valioso de una empresa pequeña no está en sus sistemas, está en la cabeza de las personas que la sostienen. Si esa persona no está, los despachos se frenan y nadie sabe qué se prometió.
+
+Elegimos a Diego, jefe de operaciones de Andina Alimentos, la distribuidora de 28 personas del ejemplo de Mycelium. Su información está repartida en tres chats de WhatsApp, un Excel con cuatro versiones, un procedimiento de despacho que ya quedó viejo y su celular.
+
+CÓMO ARRANCA
+1. Entrevista de 5 preguntas, por voz o texto: quién es, qué le quita el sueño esta semana, qué le preguntan siempre, qué se frena si no está y dónde guarda lo que necesita.
+2. Mapa de fuentes y de vacíos. Hifa muestra dónde vive cada tema y marca el riesgo de persona clave. En el ejemplo detecta seis temas; tres son críticos (horarios de recepción, autorización de la camioneta propia y flete acordado de palabra). Propone tres notas de voz de cinco minutos para capturarlos.
+3. Primer día con valor. En vez de un panel vacío, Diego ve tres hallazgos con su fuente: dos pedidos en riesgo, un proveedor que sube 8 % y un procedimiento desactualizado.
+4. Permisos. Antes de compartir, Diego decide qué ve finanzas y qué ve ventas, y cada acceso queda registrado.
+
+LOS TRES CASOS DE USO MÁS VALIOSOS
+1. "¿Qué pedidos pueden llegar tarde esta semana y a quién aviso?" Hifa cruza el chat del proveedor, el del transportista, el Excel y el inventario. Detecta que el Excel dice "Confirmado" cuando el chat dice jueves, propone opciones, redacta los avisos en la voz de Diego y espera su sí antes del plazo de las 4:00 p. m.
+2. "¿Qué proveedor subió precios y cuánto afecta el margen?" Harinera La Ceiba sube 8 % desde el 1 de diciembre. El costo sube $1.176.000 al mes y el margen de la harina baja de 20,97 % a 14,65 % (cálculo nuestro sobre datos de ejemplo). Finanzas recibe el dato; ventas no ve el costo.
+3. "Soy nuevo en bodega: ¿cómo se despacha a Hotel Casa Verde?" Responde con la fuente, avisa cuando dos fuentes se contradicen y dice "no lo encuentro" cuando falta el dato, en vez de inventarlo. Lo que falta se captura con una nota de voz de Diego.
+
+POR QUÉ ENCAJA CON MYCELIUM
+Usa piezas que Mycelium ya muestra: las fuentes que conecta (WhatsApp, Drive, correo), Bolete como honguito de operaciones, Reishi para finanzas, la capa de permisos y registro, y la regla de que nada sale sin el sí de la persona. Podría probarse con una empresa real conectando sus fuentes y repitiendo la entrevista.
+
+QUÉ ENTREGAMOS
+- Prototipo navegable con el recorrido completo de Diego y las mismas cifras en todas las pantallas.
+- Datos de ejemplo coherentes entre sí (chats, Excel, inventario, costos y procedimiento).
+- 12 preguntas de prueba con respuesta esperada y fuente, para medir si las respuestas son correctas.
+- Guion del pitch y repositorio con README, flujos y arquitectura.
+[COMPLETAR: si el caso 1 funciona en vivo con un modelo, decirlo aquí en una línea con el número de preguntas de prueba que pasaron; si es solo prototipo navegable, borrar esta línea.]
+
+LO QUE NO AFIRMAMOS
+Todos los datos son ficticios. No medimos cuánto tiempo ahorra: cualquier cifra de ahorro es una hipótesis por validar con una persona real de operaciones.

@@ -1,0 +1,7 @@
+.env
+.env.*
+*.cookies
+*.customtoken.json
+__pycache__/
+.DS_Store
+notas_equipo/
