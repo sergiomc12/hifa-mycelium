@@ -1,9 +1,3 @@
-NOTAS PARA EL EQUIPO (borrar antes de pegar en el formulario)
-- Nombre sugerido para el campo "Nombre del proyecto": Hifa
-- Lo que está entre [COMPLETAR] depende de lo que terminen de verdad. No dejen afirmaciones que no sean ciertas.
-- Límite del campo: 5000 caracteres. Este texto (desde la línea siguiente) ocupa bastante menos.
-==== PEGAR DESDE AQUÍ ====
-
 Hifa es el onboarding de Mycelium para el área de operaciones. Parte de una idea simple: lo más valioso de una empresa pequeña no está en sus sistemas, está en la cabeza de las personas que la sostienen. Si esa persona no está, los despachos se frenan y nadie sabe qué se prometió.
 
 Elegimos a Diego, jefe de operaciones de Andina Alimentos, la distribuidora de 28 personas del ejemplo de Mycelium. Su información está repartida en tres chats de WhatsApp, un Excel con cuatro versiones, un procedimiento de despacho que ya quedó viejo y su celular.
@@ -23,11 +17,11 @@ POR QUÉ ENCAJA CON MYCELIUM
 Usa piezas que Mycelium ya muestra: las fuentes que conecta (WhatsApp, Drive, correo), Bolete como honguito de operaciones, Reishi para finanzas, la capa de permisos y registro, y la regla de que nada sale sin el sí de la persona. Podría probarse con una empresa real conectando sus fuentes y repitiendo la entrevista.
 
 QUÉ ENTREGAMOS
-- Prototipo navegable con el recorrido completo de Diego y las mismas cifras en todas las pantallas.
-- Datos de ejemplo coherentes entre sí (chats, Excel, inventario, costos y procedimiento).
-- 12 preguntas de prueba con respuesta esperada y fuente, para medir si las respuestas son correctas.
-- Guion del pitch y repositorio con README, flujos y arquitectura.
-[COMPLETAR: si el caso 1 funciona en vivo con un modelo, decirlo aquí en una línea con el número de preguntas de prueba que pasaron; si es solo prototipo navegable, borrar esta línea.]
+- Prototipo navegable de 5 pantallas, en https://hifa.racinghorse.net. Es un sitio estático con datos fijos; su código está en la carpeta prototipo/ del repositorio, con 11 pruebas automáticas que hacen clic en todo y cruzan las cifras con los datos.
+- Una demo con un modelo de lenguaje real: un modelo abierto de 9.000 millones de parámetros que corre local, lee los datos de ejemplo y responde citando la fuente. Los permisos se aplican en el código: al rol de ventas no le llegan los costos.
+- 12 preguntas de prueba con respuesta esperada: 9 de 12 cumplen el criterio automático. Leídas a mano, 6 están limpias, 3 tienen errores y 3 fallan (dos salieron vacías porque el modelo no termina de razonar). Publicamos todas las respuestas, también las que fallan.
+- Pitch en video de 2:15, con voz sintética: https://hifa.racinghorse.net/pitch/
+- Datos de ejemplo coherentes entre sí y documentos de entrevista, mapa y casos de uso.
 
 LO QUE NO AFIRMAMOS
-Todos los datos son ficticios. No medimos cuánto tiempo ahorra: cualquier cifra de ahorro es una hipótesis por validar con una persona real de operaciones.
+Todos los datos son ficticios. No medimos cuánto tiempo ahorra: cualquier cifra de ahorro es una hipótesis. Todavía no lo validamos con una persona real de operaciones.

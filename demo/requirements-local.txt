@@ -1,0 +1,3 @@
+# Solo para la opción local. Se asume torch con CUDA ya instalado (no se fija aquí).
+transformers>=5.0
+accelerate>=1.0

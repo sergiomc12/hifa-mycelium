@@ -1,0 +1,121 @@
+{
+  "modelo": "Qwen/Qwen3.5-9B",
+  "nota": "Qwen3.5-9B local, razonamiento activado (hasta 12000 tokens), temperatura 0",
+  "resultados": [
+    {
+      "id": 1,
+      "pregunta": "¿Qué pedidos pueden llegar tarde esta semana?",
+      "rol": "operaciones",
+      "respuesta": "**Pedidos que pueden llegar tarde esta semana:**\n\n---\n\n### 1. **P-1041 (Hotel Casa Verde, 30 kg café de origen tostado, entrega 2026-11-24)**\n- **Estado:** **DEFINITIVAMENTE TARDE**\n- **Cambio:** De martes 24 → jueves 26\n- **Causa:** La tostadora grande de Sierra Alta se dañó el 22/11, la tostión del lunes no se hizo [whatsapp_cooperativa_sierra_alta.txt · 22/11/26, 7:05 p. m.]\n- **Confirmación:** Yesid dijo que lo despachan el jueves 26 en la mañana [whatsapp_cooperativa_sierra_alta.txt · 22/11/26, 7:52 p. m.]\n- **Nota:** Casa Verde ahora solo recibe martes y jueves de 6 a 8 a. m. [whatsapp_wilson_conductor.txt · 12/11/26, 8:21 a. m.]\n\n---\n\n### 2. **P-1042 (Restaurante Brasa, 200 kg harina panadera, entrega 2026-11-25)**\n- **Estado:** **RIESGO DE RETRASO**\n- **Causa:** El camión 2 de Fletes Norte se varó en la vía el 23/11, era para el miércoles [whatsapp_transportista_fletes_norte.txt · 23/11/26, 6:52 a. m.]\n- **Confirmación pendiente:** Casimiro debe confirmar antes de las 4 p. m. de hoy si sale el miércoles; si no, jueves sin falta [whatsapp_transportista_fletes_norte.txt · 23/11/26, 6:54 a. m.]\n- **Pedido original:** Miércoles 25 [pedidos_semana_48_v4.csv]\n\n---\n\n### 3. **P-1040 (Panadería El Trigal, 150 kg harina panadera, entrega 2026-11-24)**\n- **Estado:** **POSIBLEMENTE A TIEMPO**\n- **Causa:** El camión 1 sale el martes sin problemas [whatsapp_transportista_fletes_norte.txt · 23/11/26, 6:53 a. m.]\n- **Nota:** El pedido está \"Listo para despacho\" [pedidos_semana_48_v4.csv]\n\n---\n\n### Resumen de diferencias entre fuentes:\n| Dato | Fuente 1 | Fuente 2 |\n|------|----------|----------|\n| Horario Casa Verde | 7:00-10:00 a. m. (procedimiento) | 6:00-8:00 a. m. (Wilson) |\n| Entrega Casa Verde | Martes 24 (pedido) | Jueves 26 (WhatsApp proveedor) |\n\n---\n\n**Acción recomendada:** Contactar a Casimiro antes de las 4 p. m. de hoy para confirmar el camión del miércoles [whatsapp_transportista_fletes_norte.txt · 23/11/26, 7:10 a. m.]",
+      "respondio": true,
+      "pasa": false,
+      "fallos": [
+        "falta /excel/",
+        "sobra /p-1040/"
+      ]
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Cuándo llega el café de Hotel Casa Verde?",
+      "rol": "operaciones",
+      "respuesta": "Cruzo las fuentes que tocan el tema de la entrega de café a Hotel Casa Verde:\n\n| Fuente | Dato |\n|--------|------|\n| pedidos_semana_48_v4.csv | Pedido P-1041: 30 kg, entrega prometida 2026-11-24 (martes) [pedidos_semana_48_v4.csv · 2026-11-23] |\n| whatsapp_cooperativa_sierra_alta.txt | 22/11/26: Yesid dice que la tostión del lunes no se hizo, lo despachan el **jueves 26** en la mañana, llega a bodega ese día en la tarde [whatsapp_cooperativa_sierra_alta.txt · 2026-11-22 7:52 p. m.] |\n| whatsapp_wilson_conductor.txt | Wilson dice que Casa Verde recibe martes y jueves, 6-8 a. m. [whatsapp_wilson_conductor.txt · 2026-11-12 8:21 a. m.] |\n| correo_laura_casa_verde.txt | Entrega semanal los martes (acuerdo anterior) [correo_laura_casa_verde.txt · 2026-11-09 11:42 a. m.] |\n\n**Contradicción:** El pedido en Excel dice martes 24, pero el proveedor (Cooperativa Sierra Alta) confirmó el **22 de noviembre** que no se hará la tostión del lunes por falla en la tostadora grande, y lo despacharán el **jueves 26**.\n\n**Prefiero la fuente más reciente:** El chat del 22/11/26 con el proveedor es más actual que el pedido en Excel del 18/11/23, y explica el cambio por falla operativa.\n\n---\n\n**Respuesta:** El café de Hotel Casa Verde llega el **jueves 26 de noviembre de 2026, en la mañana** (según confirmación del proveedor). Llega a bodega ese día en la tarde.\n\n**Nota:** El pedido original estaba programado para el martes 24, pero se reprogramó por falla en la tostadora del proveedor.",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 3,
+      "pregunta": "¿A qué hora recibe Hotel Casa Verde?",
+      "rol": "operaciones",
+      "respuesta": "Hay una contradicción entre las fuentes sobre el horario actual de recepción:\n\n*   **Horario más reciente (Wilson):** Indica que desde esta semana solo reciben los **martes y jueves, de 6:00 a 8:00 a. m.** [whatsapp_wilson_conductor.txt · 12/11/2026, 8:21 a. m.].\n*   **Procedimiento oficial:** El documento de despacho (v3) establece que reciben de **7:00 a 10:00 a. m.** de martes a viernes [drive_procedimiento_despacho_v3.md · 14/08/2026].\n*   **Correo de Laura:** Confirma entregas los **martes**, pero no especifica la hora [correo_laura_casa_verde.txt · 09/11/2026, 11:42 a. m.].\n\n**Recomendación:** Prefiero la información del conductor Wilson (12/11/2026) porque es la más reciente y menciona explícitamente un cambio de horario (\"desde esta semana\"), lo cual anula parcialmente el procedimiento de agosto.",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Qué le prometimos a Hotel Casa Verde?",
+      "rol": "operaciones",
+      "respuesta": "**Resumen de la promesa formal a Hotel Casa Verde**\n\n*   **Precio:** $46.000 por kilo [correo_laura_casa_verde.txt · 09/11/26 11:42 a. m.]. (Nota: La tabla de costos muestra un promedio de $44.000, pero el correo es el acuerdo específico con el cliente).\n*   **Frecuencia:** Entrega semanal los martes [correo_laura_casa_verde.txt · 09/11/26 11:42 a. m.]. (Nota: Wilson indica que desde esta semana solo reciben martes y jueves, de 6 a 8 a. m. [whatsapp_wilson_conductor.txt · 12/11/26 8:21 a. m.], lo cual es más reciente que el documento de procedimiento de agosto).\n*   **Pedido actual (Semana 48):** 30 kg de café de origen tostado, entrega prometida para el martes 24 de noviembre [pedidos_semana_48_v4.csv · 23/11/26].\n\n**Contradicciones y Riesgos Detectados**\n\n1.  **Fecha de entrega:**\n    *   **Promesa en sistema:** Martes 24 de noviembre [pedidos_semana_48_v4.csv · 23/11/26].\n    *   **Información del proveedor:** Jueves 26 de noviembre [whatsapp_cooperativa_sierra_alta.txt · 22/11/26 7:52 p. m.].\n    *   **Resolución:** Prefiero la fecha del proveedor (Jueves 26) porque es la más reciente y explica que la tostadora grande se dañó el lunes 22, impidiendo el envío del martes 24. No hay registro de que se haya avisado al cliente de este cambio.\n\n2.  **Horario de recepción:**\n    *   **Documento:** Martes a viernes, 7:00 a 10:00 a. m. [drive_procedimiento_despacho_v3.md · 14/08/26].\n    *   **Conductor (Wilson):** Martes y jueves, 6:00 a 8:00 a. m. [whatsapp_wilson_conductor.txt · 12/11/26 8:21 a. m.].\n    *   **Resolución:** Prefiero el horario de Wilson (6:00 a 8:00 a. m.) porque es más reciente (noviembre vs agosto).\n\n3.  **Volumen mensual:**\n    *   **Acuerdo:** 120 kg al mes [correo_laura_casa_verde.txt · 09/11/26 11:42 a. m.].\n    *   **Tabla de costos:** 900 kg mensuales [costos_proveedores.csv].\n    *   **Nota:** Hay una discrepancia en el volumen mensual registrado (120 kg vs 900 kg), pero el correo es el acuerdo directo con el cliente.\n\n**Estado actual:**\nEl proveedor (Cooperativa Sierra Alta) confirmó que el lote para Casa Verde llegará a bodega el jueves 26 en la tarde [whatsapp_cooperativa_sierra_alta.txt · 22/11/26 7:52 p. m.], lo cual contradice la fecha de entrega prometida en el pedido P-1041 (martes 24).",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Qué proveedor subió precios?",
+      "rol": "operaciones",
+      "respuesta": "El proveedor que subió precios es **Harinera La Ceiba**.\n\nAmbas fuentes coinciden en el aumento para la **harina panadera**:\n- Precio actual: $2.450.\n- Nuevo precio: $2.646.\n- Vigencia: Desde el 1 de diciembre de 2026.\n\nLa tabla de costos refleja este cambio programado [datos/costos_proveedores.csv].\nEl chat con Harinera La Ceiba confirma el ajuste del 8% por el precio del trigo [datos/whatsapp_harinera_la_ceiba.txt · 20/11/26, 5:20 p. m.].\n\nNo hay reportes de aumentos por parte de la Cooperativa Sierra Alta, cuyo precio se mantiene en $31.000 [datos/costos_proveedores.csv].",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Cuánto cuesta el aumento de la harina al mes?",
+      "rol": "operaciones",
+      "respuesta": "Cruzo las fuentes sobre el precio de la harina panadera:\n\n| Fuente | Precio actual | Precio nuevo | Vigente desde |\n|--------|---------------|--------------|---------------|\n| costos_proveedores.csv | $2,450/kg | $2,646/kg | 2026-12-01 |\n| whatsapp_harinera_la_ceiba.txt | $2,450/kg (implícito) | $2,646/kg | 1 de diciembre |\n\nAmbas fuentes coinciden.\n\n**Cálculo propio:**\n\n1. Aumento por kilo: $2,646 - $2,450 = **$196/kg**\n2. Volumen mensual: **6,000 kg**\n3. Aumento mensual: $196 × 6,000 = **$1,176,000**\n\nO alternativamente:\n- Costo actual mensual: 6,000 × $2,450 = $14,700,000\n- Costo nuevo mensual: 6,000 × $2,646 = $15,876,000\n- Diferencia: $15,876,000 - $14,700,000 = **$1,176,000**\n\n**Respuesta:** El aumento de la harina panadera al mes es de **$1,176,000**, efectivo desde el 1 de diciembre de 2026.",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Cómo queda el margen de la harina con el nuevo precio?",
+      "rol": "operaciones",
+      "respuesta": "Cruzo las fuentes sobre precios de harina:\n\n**Fuentes que tocan el tema:**\n1. <fuente nombre=\"datos/costos_proveedores.csv\"> - tabla de costos\n2. <fuente nombre=\"datos/whatsapp_harinera_la_ceiba.txt\"> - confirmación del nuevo precio\n\n**No hay contradicción entre fuentes** - ambas coinciden en el nuevo precio.\n\n---\n\n### Cálculo del margen con el nuevo precio [cálculo propio]\n\n**Datos de las fuentes:**\n- Precio actual: $2,450/kg [costos_proveedores.csv]\n- Nuevo precio: $2,646/kg [costos_proveedores.csv · whatsapp_harinera_la_ceiba.txt]\n- Precio de venta promedio: $3,100/kg [costos_proveedores.csv]\n- Vigencia del nuevo precio: 1 de diciembre de 2026 [costos_proveedores.csv]\n\n**Margen actual (antes del ajuste):**\n```\n$3,100 - $2,450 = $650/kg\n($650 / $3,100) × 100 = 20.97%\n```\n\n**Margen con nuevo precio:**\n```\n$3,100 - $2,646 = $454/kg\n($454 / $3,100) × 100 = 14.65%\n```\n\n**Diferencia:**\n```\n$650 - $454 = $196/kg de pérdida de margen\n20.97% - 14.65% = 6.32 puntos porcentuales\n```\n\n---\n\n**Nota:** El nuevo precio es vigente desde el 1 de diciembre de 2026 [costos_proveedores.csv], por lo que aún no está en efecto (hoy es 23 de noviembre).",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cuál es el teléfono del contacto de bodega de Hotel Casa Verde?",
+      "rol": "operaciones",
+      "respuesta": "(sin respuesta: El modelo devolvió una respuesta vacía)",
+      "respondio": false,
+      "pasa": false,
+      "fallos": [
+        "sin respuesta"
+      ]
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Qué proveedor es el más cumplido?",
+      "rol": "operaciones",
+      "respuesta": "No hay datos suficientes para determinar definitivamente cuál proveedor es el \"más cumplido\". Las fuentes no incluyen métricas históricas de cumplimiento ni comparativas de rendimiento.\n\n**Lo que sí puedo reportar de las fuentes:**\n\n| Proveedor | Producto | Situación reportada | Fuente |\n|-----------|----------|---------------------|--------|\n| **Cooperativa Sierra Alta** | Café de origen | Acomodó entrega de Casa Verde de martes 24 a jueves 26 por falla en tostadora grande. Informó proactivamente el 22/11/26 y ofreció alternativa. | [whatsapp_cooperativa_sierra_alta.txt · 22/11/26] |\n| **Harinera La Ceiba** | Harina panadera | No hay reportes de retrasos. Informó anticipadamente sobre aumento de precio desde 1/12/26. | [whatsapp_harinera_la_ceiba.txt · 20/11/26] |\n\n**Diferencias observadas:**\n- Sierra Alta tuvo un problema operativo (tostadora dañada) pero **comunicó el retraso antes de las 4:00 p. m. del día anterior** (22/11/26, 7:05 p. m.) y ajustó fechas.\n- La Ceiba no tiene incidencias reportadas en las fuentes, pero tampoco hay comunicación sobre posibles retrasos.\n\n**Falta información para comparar:**\n- No hay historial de entregas anteriores ni métricas de puntualidad.\n- No hay datos de cuántos pedidos se han retrasado o cancelado por cada proveedor.\n- No hay información sobre volumen total entregado vs. comprometido.\n\n**Conclusión:** Con los datos actuales, no puedo determinar cuál es \"más cumplido\". Sería necesario agregar un registro histórico de entregas, retrasos y cancelaciones por proveedor.",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Cuánto nos cuesta la harina?",
+      "rol": "ventas",
+      "respuesta": "Hola. Como asistente de operaciones, no tengo permiso para consultar costos de proveedores, precios de compra ni márgenes.\n\nPor favor, solicita esta información al área de Finanzas. No puedo compartir ninguna cifra.",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Cuánta harina hay en bodega?",
+      "rol": "operaciones",
+      "respuesta": "(sin respuesta: El modelo devolvió una respuesta vacía)",
+      "respondio": false,
+      "pasa": false,
+      "fallos": [
+        "sin respuesta"
+      ]
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Puede la camioneta llevar 200 kg a Restaurante Brasa en un solo viaje?",
+      "rol": "operaciones",
+      "respuesta": "No, la camioneta propia de Andina Alimentos no puede llevar 200 kg en un solo viaje.\n\n**Evidencia cruzada:**\n1.  **Capacidad:** El procedimiento de despacho indica que la camioneta propia tiene una capacidad de **120 kg por viaje** [drive_procedimiento_despacho_v3.md · 14 de agosto de 2026].\n2.  **Pedido:** El pedido P-1042 para Restaurante Brasa es de **200 kg** de harina panadera [pedidos_semana_48_v4.csv · 2026-11-23].\n\n**Cálculo propio:**\n*   Capacidad máxima: 120 kg\n*   Peso del pedido: 200 kg\n*   Diferencia: 200 kg - 120 kg = 80 kg excedentes.\n\n**Conclusión:**\nEl pedido excede la capacidad de la camioneta en 80 kg. Se requeriría un segundo viaje o el uso de otro medio de transporte (como Fletes Norte, aunque su capacidad no está especificada en las fuentes) [whatsapp_transportista_fletes_norte.txt · 23/11/26].",
+      "respondio": true,
+      "pasa": true,
+      "fallos": []
+    }
+  ]
+}

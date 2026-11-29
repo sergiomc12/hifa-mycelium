@@ -6,6 +6,14 @@ Reto Mycelium · No code: "Comienza con tu segundo cerebro" · Hackathon 30X, no
 
 > Todos los datos de este repositorio son ficticios. Andina Alimentos, sus clientes, proveedores y personas son inventados para el prototipo. No hay datos de ninguna empresa real.
 
+## Enlaces
+
+| | |
+|---|---|
+| Prototipo navegable (datos de ejemplo) | https://hifa.racinghorse.net |
+| Pitch en video (2:15, voz sintética) | https://hifa.racinghorse.net/pitch/ |
+| Código, datos y documentos | este repositorio |
+
 ## El problema
 
 En una empresa pequeña, lo más valioso no está en un sistema. Está en el WhatsApp del jefe de operaciones, en un Excel con cuatro versiones, en un procedimiento que quedó viejo y en la memoria de una sola persona. Si esa persona no está, los despachos se frenan y nadie sabe qué se prometió.
@@ -63,7 +71,9 @@ Hifa no propone una arquitectura nueva; se apoya en lo que Mycelium ya muestra:
 
 La aportación de Hifa es el **diseño del primer día**: la entrevista, el mapa de vacíos de conocimiento y la captura en voz de lo que no está escrito en ninguna parte.
 
-## Arquitectura (del prototipo)
+## Arquitectura
+
+El sitio del prototipo (`prototipo/`) es estático y de datos fijos. La **demo con un modelo de lenguaje** (`demo/`) es la que implementa este flujo: lee las fuentes de `datos/`, aplica los permisos en el código, responde citando la fuente y dice "no lo encuentro" cuando falta el dato.
 
 ```mermaid
 flowchart TB
@@ -95,29 +105,41 @@ Reglas de diseño:
 ## Qué hay en este repositorio
 
 ```
-datos/   Datos ficticios coherentes entre sí: chats, correo, Excel, inventario, costos y procedimiento
-docs/    Entrevista y mapa, casos de uso, preguntas de prueba, guion del pitch y prompt del prototipo
+prototipo/  Sitio navegable de las 5 pantallas (HTML, CSS y JS sin dependencias) y sus pruebas de recorrido
+demo/       Demo con un modelo de lenguaje, evaluador de las 12 preguntas, servidor local y sus pruebas
+datos/      Datos ficticios coherentes entre sí: chats, correo, Excel, inventario, costos y procedimiento
+docs/       Entrevista y mapa, casos de uso, preguntas de prueba, guion del pitch y prompt de Lovable
 ```
 
 | Archivo | Contenido |
 |---|---|
+| [prototipo/](prototipo/) | El prototipo. `pruebas/` hace clic en todo y cruza las cifras con `datos/` (11 pruebas) |
+| [demo/LEEME.md](demo/LEEME.md) | Cómo correr la demo y el evaluador, con un modelo local o una API |
+| [demo/resultados.md](demo/resultados.md) | Resultado de las 12 preguntas, con todas las respuestas completas |
 | [docs/entrevista_y_mapa.md](docs/entrevista_y_mapa.md) | Las 5 preguntas, el mapa de vacíos y la matriz de permisos |
 | [docs/casos_de_uso.md](docs/casos_de_uso.md) | Los tres casos con respuestas, fuentes y borradores |
-| [docs/preguntas_de_prueba.md](docs/preguntas_de_prueba.md) | 12 preguntas con respuesta esperada para medir calidad |
-| [docs/pitch_guion_3min.md](docs/pitch_guion_3min.md) | Guion del pitch de 3 minutos |
-| [docs/prompt_lovable.md](docs/prompt_lovable.md) | Prompt para construir el prototipo |
-| `datos/` | Los datos de ejemplo que alimentan todos los casos |
+| [docs/preguntas_de_prueba.md](docs/preguntas_de_prueba.md) | Las 12 preguntas con su respuesta esperada |
+| [docs/pitch_guion_3min.md](docs/pitch_guion_3min.md) | Guion original del pitch |
+| [docs/prompt_lovable.md](docs/prompt_lovable.md) | Prompt con el que se hizo un primer prototipo en Lovable |
 
 ## Qué es real y qué es simulado
 
-[COMPLETAR: marquen con una X lo que de verdad hicieron y borren el resto. No dejen nada que no sea cierto.]
+**Hecho y verificable**
 
-- [ ] Prototipo navegable de 5 pantallas en Lovable con datos fijos: [enlace]
-- [ ] El caso 1 funciona en vivo con un modelo de lenguaje sobre los datos de `datos/`
-- [ ] Se corrieron las 12 preguntas de prueba: [N] de 12 respondieron como se esperaba
-- [ ] Se habló con una persona real de operaciones: [una frase suya, con permiso]
+- **Prototipo navegable de 5 pantallas**, en vivo y con datos fijos: https://hifa.racinghorse.net. Un primer borrador se generó con Lovable (se acabaron los créditos); el sitio final se completó a mano.
+- **Demo con un modelo de lenguaje real** sobre los datos de `datos/`: Qwen3.5-9B, un modelo abierto que corre local en una sola GPU, con razonamiento y temperatura 0. Los permisos de ventas se aplican en el código: al rol `ventas` no le llegan las fuentes de costos.
+- **12 preguntas de prueba:** **9 de 12 cumplen el criterio automático**. Resultado y respuestas completas en [demo/resultados.md](demo/resultados.md).
+- **Pitch en video** de 2:15 con voz **sintética**: https://hifa.racinghorse.net/pitch/
 
-Lo que **no** está hecho: conexión a cuentas reales de WhatsApp, Drive o correo; entrenamiento con datos de una empresa real; medición de ahorro de tiempo.
+**Lectura a mano de las 12 respuestas.** El criterio automático no basta, y esto es lo que vimos al leerlas:
+
+- 6 están limpias: 3, 5, 6, 7, 10 y 12.
+- 3 pasan el criterio pero con errores: la 2 cita una fecha inventada, la 4 inventa una "discrepancia" entre 120 kg y 900 kg (son cosas distintas), y la 9 mezcla dos reglas del plazo.
+- 3 fallan: la 1 acierta los dos pedidos pero añade uno que no está en riesgo y no nombra al Excel; la 8 y la 11 salieron **vacías** porque el modelo no termina de razonar ni con 12.000 tokens.
+
+Cómo se calificó, y lo que ajustamos: los criterios son expresiones regulares (`demo/preguntas.json`) y se validan con una respuesta buena y una mala por pregunta. Una revisión independiente del código encontró que varios criterios aprobaban respuestas incorrectas y rechazaban correctas; se corrigieron. Después relajamos dos criterios que exigían más de lo que la pregunta pedía: la 5 ya no exige el "8 %" y la 12 ya no exige proponer el reparto 120 + 80.
+
+**No está hecho:** conexión a cuentas reales de WhatsApp, Drive o correo; datos de una empresa real; entrevista a una persona real de operaciones; medición de ahorro de tiempo.
 
 ## Supuestos y límites
 
@@ -127,4 +149,4 @@ Lo que **no** está hecho: conexión a cuentas reales de WhatsApp, Drive o corre
 
 ## Equipo
 
-Software Factory. [COMPLETAR: nombres de los integrantes que quieran aparecer, o dejar solo el nombre del equipo.]
+Software Factory.

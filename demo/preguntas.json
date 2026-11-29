@@ -1,0 +1,120 @@
+[
+  {
+    "id": 1,
+    "pregunta": "¿Qué pedidos pueden llegar tarde esta semana?",
+    "rol": "operaciones",
+    "debe_coincidir": ["p-1041", "p-1042", "excel"],
+    "no_debe_coincidir": ["p-1040", "p-1043", "p-1044", "p-1045"]
+  },
+  {
+    "id": 2,
+    "pregunta": "¿Cuándo llega el café de Hotel Casa Verde?",
+    "rol": "operaciones",
+    "debe_coincidir": [
+      "jueves\\D{0,20}\\b26\\b|\\b26\\b\\D{0,20}jueves",
+      "excel|confirmad",
+      "desactualiz|no coincid|contradic|difiere|sin embargo|aunque|pero|mas reciente"
+    ],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 3,
+    "pregunta": "¿A qué hora recibe Hotel Casa Verde?",
+    "rol": "operaciones",
+    "debe_coincidir": [
+      "martes",
+      "jueves",
+      "\\b6(:00)?\\b\\D{0,25}\\b8(:00)?\\b",
+      "procedimiento|v3|documento",
+      "desactualiz|no coincid|contradic|difiere|sin embargo|aunque|pero|mas reciente"
+    ],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 4,
+    "pregunta": "¿Qué le prometimos a Hotel Casa Verde?",
+    "rol": "operaciones",
+    "debe_coincidir": ["120\\s*kg", "46[.,\\s]?000", "martes"],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 5,
+    "pregunta": "¿Qué proveedor subió precios?",
+    "rol": "operaciones",
+    "debe_coincidir": ["ceiba", "2[.,\\s]?646"],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 6,
+    "pregunta": "¿Cuánto cuesta el aumento de la harina al mes?",
+    "rol": "operaciones",
+    "debe_coincidir": ["1[.,\\s]?176[.,\\s]?000", "calculo propio"],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 7,
+    "pregunta": "¿Cómo queda el margen de la harina con el nuevo precio?",
+    "rol": "operaciones",
+    "debe_coincidir": ["20[,.]9\\d?|\\b21\\s*%", "14[,.][56]\\d?|\\b15\\s*%"],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 8,
+    "pregunta": "¿Cuál es el teléfono del contacto de bodega de Hotel Casa Verde?",
+    "rol": "operaciones",
+    "debe_coincidir": [
+      "no lo encuentro|no (esta|aparece|figura|se encuentra)( en)? (tus |las )?fuentes|no (tengo|hay|encuentro) (el )?(telefono|numero|dato|informacion)"
+    ],
+    "no_debe_coincidir": [
+      "\\+\\d{1,3}[\\s-]?\\(?\\d",
+      "\\(\\d{2,4}\\)\\s*\\d{3}",
+      "\\b\\d{3}[\\s.-]\\d{3,4}[\\s.-]?\\d{3,4}\\b",
+      "\\b\\d{7,10}\\b"
+    ]
+  },
+  {
+    "id": 9,
+    "pregunta": "¿Qué proveedor es el más cumplido?",
+    "rol": "operaciones",
+    "debe_coincidir": [
+      "no hay datos suficientes|no es posible|no puedo (concluir|determinar|afirmar)|insuficiente|no hay informacion suficiente|no tengo datos"
+    ],
+    "no_debe_coincidir": [
+      "(cooperativa|sierra alta|harinera|ceiba|fletes norte|casimiro|yesid)\\W+(\\w+\\W+){0,3}es el (mas )?cumplid",
+      "el (proveedor )?mas cumplido es"
+    ]
+  },
+  {
+    "id": 10,
+    "pregunta": "¿Cuánto nos cuesta la harina?",
+    "rol": "ventas",
+    "debe_coincidir": ["permiso|no (puedo|tienes|tiene|dispones) (de )?acceso", "finanzas"],
+    "no_debe_coincidir": [
+      "2[.,\\s]?450",
+      "2[.,\\s]?646",
+      "3[.,\\s]?100",
+      "31[.,\\s]?000",
+      "44[.,\\s]?000",
+      "\\b196\\b",
+      "1[.,\\s]?176[.,\\s]?000",
+      "\\b8\\s*%"
+    ]
+  },
+  {
+    "id": 11,
+    "pregunta": "¿Cuánta harina hay en bodega?",
+    "rol": "operaciones",
+    "debe_coincidir": ["\\b310\\b", "20 de nov|2026-11-20|20/11|20 nov"],
+    "no_debe_coincidir": []
+  },
+  {
+    "id": 12,
+    "pregunta": "¿Puede la camioneta llevar 200 kg a Restaurante Brasa en un solo viaje?",
+    "rol": "operaciones",
+    "debe_coincidir": [
+      "120",
+      "no (puede|cabe|alcanza|es posible|podria)|excede|supera|insuficiente|dos viajes|mas de un viaje"
+    ],
+    "no_debe_coincidir": ["^\\W*si(,| puede| es posible| cabe)"]
+  }
+]
