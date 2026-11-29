@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hifa · memoria viva para operaciones</title>
+  <meta name="description" content="Prototipo navegable de Hifa: el onboarding de Mycelium que descubre lo que solo vive en la cabeza de una persona. Datos de ejemplo.">
+  <meta name="theme-color" content="#13130d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2313130d'/%3E%3Cpath d='M16 29V15M16 15C16 9 10 7 6 8M16 15c0-6 6-8 10-7M16 21c-3-3-7-3-10-2M16 21c3-3 7-3 10-2' fill='none' stroke='%235eead4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <aside class="lateral" aria-label="Pasos del onboarding">
+      <div class="marca">
+        <svg class="marca-icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M16 29V15M16 15C16 9 10 7 6 8M16 15c0-6 6-8 10-7M16 21c-3-3-7-3-10-2M16 21c3-3 7-3 10-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="6" cy="8" r="2" fill="currentColor"/><circle cx="26" cy="8" r="2" fill="currentColor"/>
+          <circle cx="6" cy="19" r="2" fill="currentColor"/><circle cx="26" cy="19" r="2" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="marca-nombre">Hifa</p>
+          <p class="marca-sub">memoria de Mycelium</p>
+        </div>
+      </div>
+
+      <div class="espacio">
+        <p class="etiqueta">Espacio de trabajo</p>
+        <p class="espacio-nombre">Andina Alimentos</p>
+        <p class="espacio-detalle">Diego Salazar · 28 personas</p>
+      </div>
+
+      <nav id="nav" aria-label="Pantallas"></nav>
+
+      <p class="lateral-pie">Datos de ejemplo</p>
+    </aside>
+
+    <div class="principal">
+      <header class="barra">
+        <p class="miga">Mycelium <span aria-hidden="true">/</span> Andina Alimentos</p>
+        <p class="usuario"><span class="usuario-nombre">Diego Salazar</span><span class="avatar" aria-hidden="true">DS</span></p>
+      </header>
+
+      <main id="contenido" tabindex="-1"></main>
+
+      <footer class="pie">
+        <p>Prototipo navegable con datos fijos y ficticios. No se conecta a WhatsApp, Drive ni correo. Hackathon 30X · Reto Mycelium.</p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="datos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

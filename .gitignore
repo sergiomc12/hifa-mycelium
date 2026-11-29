@@ -5,3 +5,6 @@
 __pycache__/
 .DS_Store
 notas_equipo/
+.venv/
+node_modules/
+video/
